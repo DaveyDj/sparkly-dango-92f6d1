@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Priya 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+font-family:Poppins,sans-serif;
+overflow:hidden;
+}
+
+.container{
+text-align:center;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+width:90%;
+max-width:420px;
+}
+
+h1{margin-bottom:10px;}
+p{color:#555;margin-bottom:20px;font-size:16px;}
+
+button{
+padding:14px 26px;
+font-size:18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+margin:10px;
+}
+
+#yesBtn{background:#ff4d6d;color:white;}
+#noBtn{background:#ddd;position:absolute;}
+
+#final{
+display:none;
+position:absolute;
+text-align:center;
+color:white;
+}
+
+.ferrari{
+width:280px;
+animation:zoomCar 3s ease forwards;
+}
+
+@keyframes zoomCar{
+0%{transform:scale(0.2);}
+100%{transform:scale(1.1);}
+}
+
+.slideshow{
+width:240px;
+height:240px;
+border-radius:20px;
+overflow:hidden;
+margin:20px auto;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:none;
+}
+.slideshow img.active{display:block;}
+
+.celebrity{
+position:absolute;
+width:70px;
+animation:fall 4s linear infinite;
+}
+@keyframes fall{
+0%{transform:translateY(-100px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ❤️ Heartbeat sound -->
+<audio id="heartbeat">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4a8bcb6a8b.mp3?filename=heartbeat-110957.mp3">
+</audio>
+
+<div class="container" id="mainBox">
+<h1 id="typing"></h1>
+<p><b>try clicking NO 😏😂</b></p>
+
+<button id="yesBtn">YES 😍</button>
+<button id="noBtn">NO 😒</button>
+</div>
+
+<div id="final">
+<h1>YAYYYY PRIYA!!! 🎉</h1>
+
+<div class="slideshow">
+<img src="1.jpg" class="active">
+<img src="2.jpg">
+<img src="3.jpg">
+<img src="4.jpg">
+<img src="5.jpg">
+<img src="6.jpg">
+</div>
+
+<h2>I'm on the way to pick you up 😌🚗</h2>
+
+<img class="ferrari" src="https://upload.wikimedia.org/wikipedia/commons/4/4e/Ferrari_488_GTB_Genf_2015.JPG">
+</div>
+
+<div id="celebs"></div>
+
+<!-- 🎶 YOUTUBE PLAYER -->
+<div id="ytPlayer" style="position:absolute;left:-9999px;"></div>
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+// ✍️ TYPING EFFECT
+let text="Priyaaaa 🥺💖 Will you go on a cute date with me?";
+let i=0;
+function typeEffect(){
+if(i<text.length){
+document.getElementById("typing").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeEffect,50);
+}}
+typeEffect();
+
+// 😏 RUNNING NO BUTTON
+const noBtn=document.getElementById("noBtn");
+document.addEventListener("mousemove",()=>{
+let x=Math.random()*(window.innerWidth-100);
+let y=Math.random()*(window.innerHeight-60);
+noBtn.style.left=x+"px";
+noBtn.style.top=y+"px";
+});
+
+// 🎶 YOUTUBE LOAD
+let player;
+function onYouTubeIframeAPIReady(){
+player=new YT.Player("ytPlayer",{
+height:"0",
+width:"0",
+videoId:"rK5TyISxZ_M",
+playerVars:{autoplay:0,controls:0,rel:0}
+});
+}
+
+// 🎉 YES CLICK
+document.getElementById("yesBtn").onclick=()=>{
+
+document.getElementById("mainBox").style.display="none";
+document.getElementById("final").style.display="block";
+
+// ❤️ heartbeat first
+let hb=document.getElementById("heartbeat");
+hb.play();
+
+setTimeout(()=>{
+if(player){player.playVideo();}
+},1200);
+
+// 🎉 CONFETTI
+confetti({particleCount:200,spread:120});
+setInterval(()=>{confetti({particleCount:80,spread:100,origin:{y:.6}})},900);
+
+// 💕 SLIDESHOW
+let slides=document.querySelectorAll(".slideshow img");
+let s=0;
+setInterval(()=>{
+slides[s].classList.remove("active");
+s=(s+1)%slides.length;
+slides[s].classList.add("active");
+},1300);
+
+// 😎 CELEB RAIN
+const celebs=document.getElementById("celebs");
+for(let i=0;i<25;i++){
+let img=document.createElement("img");
+img.src="https://i.imgur.com/4AiXzf8.png";
+img.className="celebrity";
+img.style.left=Math.random()*100+"%";
+img.style.animationDelay=Math.random()*5+"s";
+celebs.appendChild(img);
+}
+
+};
+
+</script>
+
+</body>
+</html>
